@@ -23,8 +23,8 @@
         "https://w3id.org/simpathic/fdp/index/catalog.ttl#fdp" ;
     dcterms:issued "2024-07-18T11:14:08.614439+00:00"^^xsd:dateTime ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
-    dcterms:modified "2026-05-25T12:52:02.824275+00:00"^^xsd:dateTime ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-27T18:00:00+00:00"^^xsd:dateTime ;
     dcterms:publisher :publisher ;
     dcterms:title "SIMPATHIC FAIR Data Point" ;
     pim:persistencePolicy <https://github.com/FAIR-Data-Systems/simpathic-public-metadata/blob/main/PERSISTENCE.md> ;
