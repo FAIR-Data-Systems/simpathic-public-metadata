@@ -12,5 +12,22 @@
 # finds its IRI as a subject (an FDP Index rejects a fetched IRI that nothing in it describes).
 <https://w3id.org/simpathic/fdp/index/contributors.ttl>
     a foaf:Document ;
-    dcterms:title "Contributors to Simpathic Public Metadata" ;
+    dcterms:title "Contributors to SIMPATHIC FAIR Data Point" ;
     dcterms:isPartOf <https://w3id.org/simpathic/fdp/index/catalog.ttl#fdp> .
+
+<https://w3id.org/simpathic/fdp/index/catalog.ttl#fdp>
+    dcterms:contributor :contributor-markwilkinson .
+
+<https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#catalog>
+    dcterms:creator :contributor-markwilkinson .
+
+:contributor-markwilkinson
+    a foaf:Person, prov:Agent ;
+    foaf:name "Mark D. Wilkinson" ;
+    foaf:nick "markwilkinson" ;
+    foaf:account <https://github.com/markwilkinson> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q37392357> ;
+    owl:sameAs <https://orcid.org/0000-0001-6960-357X> ;
+    foaf:depiction <https://avatars.githubusercontent.com/u/986414?v=4> .
+
+<https://github.com/markwilkinson> a foaf:OnlineAccount ; foaf:accountServiceHomepage <https://github.com> ; foaf:accountName "markwilkinson" .
