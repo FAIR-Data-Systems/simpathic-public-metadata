@@ -1,24 +1,25 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here. In a copy made with 'Use this template', the first deploy fills in repository, siteUrl and baseIri.",
-  "name": "Simpathic Public Metadata",
+  "name": "SIMPATHIC FAIR Data Point",
   "repository": "FAIR-Data-Systems/simpathic-public-metadata",
   "branch": "main",
   "siteUrl": "https://fair-data-systems.github.io/simpathic-public-metadata/",
-  "baseIri": "https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/",
+  "baseIri": "https://w3id.org/simpathic/fdp/",
   "indexFolder": "index",
-  "headline": "Every way to get the *germplasm* data of this bank",
-  "description": "The FAIR Data Point of a FLAIR-GG germplasm bank: its collections, and every way to query them (SPARQL endpoint and REST lookups), as found by the FLAIR-GG FDP Index and Virtual Platform.",
+  "headline": "Every way to get the *data* of the SIMPATHIC project",
+  "description": "The FAIR Data Point of the SIMPATHIC project (drug repurposing for rare neurometabolic diseases): its data assets, and every way to get them, as found by the SIMPATHIC FDP Index and Virtual Platform.",
   "keywords": [
     "FAIR Data Point",
-    "FLAIR-GG",
-    "germplasm",
-    "DCAT",
-    "SPARQL"
+    "SIMPATHIC",
+    "rare diseases",
+    "drug repurposing",
+    "knowledge graph",
+    "DCAT"
   ],
   "maintainer": {
-    "name": "",
+    "name": "Mark Wilkinson",
     "github": "markwilkinson",
-    "orcid": ""
+    "orcid": "0000-0001-6960-357X"
   },
   "orcidForm": {
     "$comment": "Optional: the ORCID sign-in form in worker/ (see worker/README.md). url = the deployed worker; account = the GitHub account whose token the worker uses, so contributors.py credits the ORCID iD instead.",
@@ -27,7 +28,7 @@
   },
   "theme": {
     "$comment": "Your house style. Colours, fonts, corners and logo here; anything else in assets/house-style.css, which loads last. See README → House style.",
-    "logo": "assets/logo.svg",
+    "logo": "assets/simpathic-logo.webp",
     "favicon": "",
     "headingFont": "Source Serif 4",
     "bodyFont": "Source Sans 3",

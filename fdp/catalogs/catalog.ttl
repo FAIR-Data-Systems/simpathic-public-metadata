@@ -1,110 +1,246 @@
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+# Migrated on 2026-12-27 from the reference-implementation FDP at https://w3id.org/simpathic/fdp
+# by FLAIR-GG/scripts/fdp_to_lean_fdp.py.
+
+@prefix am: <https://w3id.org/simpathic/fdp/vocab/access-methods.ttl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
-@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix edam:    <http://edamontology.org/> .
-@prefix flair:   <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
-@prefix am:      <https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/vocab/access-methods.ttl#> .
-@prefix this:    <https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/catalogs/catalog.ttl#> .
+@prefix ejp: <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix this: <https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# The collections of one FLAIR-GG germplasm bank: catalog -> dataset -> distribution -> data services.
-# Replace every XXX and every bank.example.org with the bank's own values.
-#
-# The Virtual Platform (VP) finds each data service through the FLAIR-GG FDP Index. It needs, on every
-# dcat:DataService: dcterms:title, dcat:endpointURL, dcat:endpointDescription (an OpenAPI document),
-# dcterms:type (one of the FLAIR-GG service types below) and ejp:vpConnection ejp:VPDiscoverable.
-# dcat:theme and dcat:keyword feed the VP's search: the species (World Flora Online IRIs and names).
+<https://w3id.org/simpathic/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
 
-this:catalog
-    a dcat:Catalog ;
-    dcterms:title "Germplasm Bank Collections"@en ;
-    dcterms:description "Descriptions of the collections of germplasm available at the XXX"@en ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+this:catalog a dcat:Catalog ;
+    dcterms:accessRights this:access-contact-curator ;
+    dcterms:description "Non-registry data assets for the SIMPATHIC Project (knowledge graphs, ontologies, vocabularies, mapping files, etc.)" ;
+    dcterms:identifier "https://fair-data-systems.github.io/simpathic-public-metadata/fdp/catalogs/catalog.ttl#catalog",
+        "https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#catalog" ;
+    dcterms:issued "2025-10-31T11:04:15.648296+00:00"^^xsd:dateTime ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcterms:accessRights this:access-open ;
-    dcat:landingPage <https://example.org/XXX-bank-home-page> ;
-    dcat:contactPoint this:contact ;
-    dcat:keyword "Germplasm" ;
-    dcat:theme <https://schema.org/catalog> ;
-    ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:dataset this:dataset .
-
-this:dataset
-    a dcat:Dataset ;
-    dcterms:title "XXX germplasm collections"@en ;
-    dcterms:description "Metadata snapshot of the XXX collections, taken in XXX month year"@en ;
-    dcat:version "XXX month year" ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
-    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcterms:accessRights this:access-open ;
-    dcat:contactPoint this:contact ;
-    # One World Flora Online IRI per species in dcat:theme and its name in dcat:keyword.
-    dcat:theme <https://list.worldfloraonline.org/wfo-0000000000> ;
-    dcat:keyword "XXX species name" ;
-    ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:distribution this:distribution-sparql .
-
-this:distribution-sparql
-    a dcat:Distribution ;
-    dcterms:title "XXX Germplasm SPARQL distribution"@en ;
-    dcterms:description "How to get it: send SPARQL 1.1 queries to https://bank.example.org/repositories/germplasm. The bank's REST lookups are listed as further access services."@en ;
-    dcterms:type am:sparql-endpoint ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
-    dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ;
-    dcat:accessURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:accessService this:service-sparql , this:service-iucn , this:service-species-location .
-
-this:service-sparql
-    a dcat:DataService ;
-    dcterms:title "XXX Germplasm SPARQL Endpoint"@en ;
-    dcterms:description "The XXX germplasm SPARQL endpoint, for collection passport data"@en ;
-    dcterms:type edam:format_3790 ;
-    dcat:theme edam:format_3790 ;
-    dcat:keyword "Germplasm" , "SPARQL" ;
-    dcat:endpointURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:endpointDescription <https://wilkinsonlab.github.io/FLAIR-GG/VP/interfaces/XXX-germplasm-sparql.yaml> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-05-25T12:52:02.780963+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Organization ;
+            foaf:name "FAIR Data Systems on behalf of the SIMPATHIC Project" ] ;
+    dcterms:title "Data Assets" ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://simpathic.eu> ] ;
+    dcat:dataset this:dataset-cell-lines ;
+    dcat:keyword "drug repurposing",
+        "mitochondrion",
+        "rare disease" ;
+    dcat:landingPage <https://simpathic.eu> ;
+    dcat:themeTaxonomy <http://purl.obolibrary.org/obo/MONDO_0000000>,
+        <http://purl.obolibrary.org/obo/MONDO_0007182>,
+        <http://purl.obolibrary.org/obo/MONDO_0008056>,
+        <http://purl.obolibrary.org/obo/MONDO_0008907>,
+        <http://purl.obolibrary.org/obo/MONDO_0009281>,
+        <http://purl.obolibrary.org/obo/MONDO_0009723>,
+        <http://purl.obolibrary.org/obo/MONDO_0009945>,
+        <http://purl.obolibrary.org/obo/MONDO_0010083>,
+        <http://purl.obolibrary.org/obo/MONDO_0016107>,
+        <http://purl.obolibrary.org/obo/MONDO_0018940>,
+        <http://purl.obolibrary.org/obo/MONDO_0019234>,
+        <http://purl.obolibrary.org/obo/MONDO_0019609>,
+        <http://purl.obolibrary.org/obo/MONDO_0100184>,
+        <http://purl.obolibrary.org/obo/MONDO_0100186>,
+        <http://www.orpha.net/ORDO/Orphanet_2102>,
+        <http://www.orpha.net/ORDO/Orphanet_22>,
+        <http://www.orpha.net/ORDO/Orphanet_25>,
+        <http://www.orpha.net/ORDO/Orphanet_273>,
+        <http://www.orpha.net/ORDO/Orphanet_3006>,
+        <http://www.orpha.net/ORDO/Orphanet_506>,
+        <http://www.orpha.net/ORDO/Orphanet_590>,
+        <http://www.orpha.net/ORDO/Orphanet_79189>,
+        <http://www.orpha.net/ORDO/Orphanet_79318>,
+        <http://www.orpha.net/ORDO/Orphanet_912>,
+        <http://www.orpha.net/ORDO/Orphanet_98757>,
+        <https://hpscreg.eu/cell-line/BIHi267-B>,
+        <https://hpscreg.eu/cell-line/BIHi276-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-B>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-C>,
+        <https://hpscreg.eu/cell-line/CHEORIi002-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi002-B>,
+        <https://hpscreg.eu/cell-line/CHEORIi003-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi004-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi004-B>,
+        <https://hpscreg.eu/cell-line/DHMCi002-B>,
+        <https://hpscreg.eu/cell-line/DHMCi012-A>,
+        <https://hpscreg.eu/cell-line/DHMCi013-A>,
+        <https://hpscreg.eu/cell-line/DHMCi014-A>,
+        <https://hpscreg.eu/cell-line/DHMCi015-A>,
+        <https://hpscreg.eu/cell-line/DHMCi018-B>,
+        <https://hpscreg.eu/cell-line/HHUi001-A>,
+        <https://hpscreg.eu/cell-line/HHUi002-A>,
+        <https://hpscreg.eu/cell-line/HHUi003-B>,
+        <https://hpscreg.eu/cell-line/HIHCNi002-A>,
+        <https://hpscreg.eu/cell-line/HMGUi001-A-63>,
+        <https://hpscreg.eu/cell-line/MDCi007-A>,
+        <https://hpscreg.eu/cell-line/MDCi008-A>,
+        <https://hpscreg.eu/cell-line/MDCi009-A>,
+        <https://hpscreg.eu/cell-line/MDCi010-A>,
+        <https://hpscreg.eu/cell-line/MDCi252-A>,
+        <https://hpscreg.eu/cell-line/SCTCi026-A>,
+        <https://hpscreg.eu/cell-line/SCTCi027-A>,
+        <https://hpscreg.eu/cell-line/SCTCi028-A>,
+        <https://hpscreg.eu/cell-line/SCTCi029-A>,
+        <https://hpscreg.eu/cell-line/SCTCi030-A>,
+        <https://hpscreg.eu/cell-line/SCTCi031-A>,
+        <https://hpscreg.eu/cell-line/SCTCi032-A>,
+        <https://hpscreg.eu/cell-line/SCTCi033-A>,
+        <https://hpscreg.eu/cell-line/SCTCi043-A>,
+        <https://hpscreg.eu/cell-line/SCTCi043-A-1>,
+        <https://hpscreg.eu/cell-line/SCTCi044-A>,
+        <https://hpscreg.eu/cell-line/SCTCi045-A>,
+        <https://hpscreg.eu/cell-line/VUi056-A>,
+        <https://hpscreg.eu/cell-line/VUi058-A>,
+        <https://hpscreg.eu/cell-line/VUi059-A>,
+        <https://hpscreg.eu/cell-line/VUi060-A>,
+        <https://hpscreg.eu/cell-line/VUi061-A>,
+        <https://hpscreg.eu/cell-line/iPS20-00130>,
+        <https://hpscreg.eu/cell-line/iPS20-00131>,
+        <https://hpscreg.eu/cell-line/iPS20-00132> ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-iucn
-    a dcat:DataService ;
-    dcterms:title "IUCN Risk Categorization Lookup"@en ;
-    dcterms:description "Looks up the species in the germplasm bank that are at-risk (IUCN categories \"Vulnerable\", \"Endangered\", \"Critically endangered\")"@en ;
-    dcterms:type flair:IUCN_categorization ;
-    dcat:theme flair:IUCN_categorization ;
-    dcat:keyword "IUCN" , "at-risk species" , "endangered" ;
-    dcat:endpointURL <https://bank.example.org/api-local/IUCN_categories> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
-    dcat:landingPage <https://bank.example.org/api-local/#/IUCN_categories/get_IUCN_categories> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+this:dataset-cell-lines a dcat:Dataset ;
+    dcterms:accessRights this:access-contact-curator ;
+    dcterms:description "Cell Lines registered in hPSCreg" ;
+    dcterms:identifier "https://fair-data-systems.github.io/simpathic-public-metadata/fdp/catalogs/catalog.ttl#dataset-cell-lines",
+        "https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#dataset-cell-lines" ;
+    dcterms:issued "2026-01-08T18:37:47.339283+00:00"^^xsd:dateTime ;
+    dcterms:language <https://id.loc.gov/vocabulary/iso639-2/eng> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-05-25T09:58:14.809296+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Organization ;
+            foaf:logo <https://simpathic.eu/wp-content/uploads/2024/09/Logo-SIMPATHIC_final-1024x571.webp> ;
+            foaf:name "SIMPATHIC Project" ] ;
+    dcterms:title "Cell Lines registered in hPSCreg" ;
+    dcat:contactPoint this:dataset-cell-lines-contact ;
+    dcat:distribution this:distribution-cell-lines ;
+    dcat:keyword "DM1",
+        "GA1",
+        "GTP cyclohydrolase I deficiency with hyperphenylalaninemia",
+        "GTPCH",
+        "LS isogenic",
+        "Leigh syndrome",
+        "MT-ATP6",
+        "Machado-Joseph disease",
+        "Myotonic dystrophy type 1",
+        "Myotonic dystrophy type 1 rescue",
+        "ORPHA:3006",
+        "PMM2-CDG",
+        "PMM2-congenital disorder of glycosylation",
+        "SCA3",
+        "SSADHD",
+        "ZSD",
+        "cell lines",
+        "congenital myasthenic syndrome",
+        "glutaryl-CoA dehydrogenase deficiency",
+        "mitochondrial diseases",
+        "peroxisome biogenesis disorder",
+        "rare diseases",
+        "succinic semialdehyde dehydrogenase deficiency" ;
+    dcat:theme <http://purl.obolibrary.org/obo/MONDO_0000000>,
+        <http://purl.obolibrary.org/obo/MONDO_0007182>,
+        <http://purl.obolibrary.org/obo/MONDO_0008056>,
+        <http://purl.obolibrary.org/obo/MONDO_0008907>,
+        <http://purl.obolibrary.org/obo/MONDO_0009281>,
+        <http://purl.obolibrary.org/obo/MONDO_0009723>,
+        <http://purl.obolibrary.org/obo/MONDO_0010083>,
+        <http://purl.obolibrary.org/obo/MONDO_0018940>,
+        <http://purl.obolibrary.org/obo/MONDO_0019234>,
+        <http://purl.obolibrary.org/obo/MONDO_0100186>,
+        <http://www.orpha.net/ORDO/Orphanet_2102>,
+        <http://www.orpha.net/ORDO/Orphanet_22>,
+        <http://www.orpha.net/ORDO/Orphanet_25>,
+        <http://www.orpha.net/ORDO/Orphanet_273>,
+        <http://www.orpha.net/ORDO/Orphanet_506>,
+        <http://www.orpha.net/ORDO/Orphanet_590>,
+        <http://www.orpha.net/ORDO/Orphanet_79189>,
+        <http://www.orpha.net/ORDO/Orphanet_79318>,
+        <http://www.orpha.net/ORDO/Orphanet_98757>,
+        <https://hpscreg.eu/cell-line/BIHi267-B>,
+        <https://hpscreg.eu/cell-line/BIHi276-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-B>,
+        <https://hpscreg.eu/cell-line/CHEORIi001-C>,
+        <https://hpscreg.eu/cell-line/CHEORIi002-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi002-B>,
+        <https://hpscreg.eu/cell-line/CHEORIi003-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi004-A>,
+        <https://hpscreg.eu/cell-line/CHEORIi004-B>,
+        <https://hpscreg.eu/cell-line/DHMCi002-B>,
+        <https://hpscreg.eu/cell-line/DHMCi012-A>,
+        <https://hpscreg.eu/cell-line/DHMCi013-A>,
+        <https://hpscreg.eu/cell-line/DHMCi014-A>,
+        <https://hpscreg.eu/cell-line/DHMCi015-A>,
+        <https://hpscreg.eu/cell-line/DHMCi018-B>,
+        <https://hpscreg.eu/cell-line/HHUi001-A>,
+        <https://hpscreg.eu/cell-line/HHUi002-A>,
+        <https://hpscreg.eu/cell-line/HHUi003-B>,
+        <https://hpscreg.eu/cell-line/HIHCNi002-A>,
+        <https://hpscreg.eu/cell-line/HMGUi001-A-63>,
+        <https://hpscreg.eu/cell-line/MDCi007-A>,
+        <https://hpscreg.eu/cell-line/MDCi008-A>,
+        <https://hpscreg.eu/cell-line/MDCi009-A>,
+        <https://hpscreg.eu/cell-line/MDCi010-A>,
+        <https://hpscreg.eu/cell-line/MDCi252-A>,
+        <https://hpscreg.eu/cell-line/SCTCi026-A>,
+        <https://hpscreg.eu/cell-line/SCTCi027-A>,
+        <https://hpscreg.eu/cell-line/SCTCi028-A>,
+        <https://hpscreg.eu/cell-line/SCTCi029-A>,
+        <https://hpscreg.eu/cell-line/SCTCi030-A>,
+        <https://hpscreg.eu/cell-line/SCTCi031-A>,
+        <https://hpscreg.eu/cell-line/SCTCi032-A>,
+        <https://hpscreg.eu/cell-line/SCTCi033-A>,
+        <https://hpscreg.eu/cell-line/SCTCi043-A>,
+        <https://hpscreg.eu/cell-line/SCTCi043-A-1>,
+        <https://hpscreg.eu/cell-line/SCTCi044-A>,
+        <https://hpscreg.eu/cell-line/SCTCi045-A>,
+        <https://hpscreg.eu/cell-line/VUi056-A>,
+        <https://hpscreg.eu/cell-line/VUi058-A>,
+        <https://hpscreg.eu/cell-line/VUi059-A>,
+        <https://hpscreg.eu/cell-line/VUi060-A>,
+        <https://hpscreg.eu/cell-line/VUi061-A>,
+        <https://hpscreg.eu/cell-line/iPS20-00130>,
+        <https://hpscreg.eu/cell-line/iPS20-00131>,
+        <https://hpscreg.eu/cell-line/iPS20-00132> ;
+    foaf:logo <https://simpathic.eu/wp-content/uploads/2024/09/Logo-SIMPATHIC_final-1024x571.webp> ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-species-location
-    a dcat:DataService ;
-    dcterms:title "Collecting Site Coordinates by Species Name Lookup"@en ;
-    dcterms:description "Looks up the coordinates of all collecting sites for a specific species name in a germplasm bank. Compatible with GBIF and World Flora Online names."@en ;
-    dcterms:type flair:Coordinates_by_species ;
-    dcat:theme flair:Coordinates_by_species ;
-    dcat:keyword "Collecting site" , "Coordinates" ;
-    dcat:endpointURL <https://bank.example.org/api-local/species_location> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+this:dataset-cell-lines-contact a vcard:Agent ;
+    vcard:fn "SIMPATHIC Project" ;
+    vcard:url <https://simpathic.eu> .
+
+this:distribution-cell-lines a dcat:Distribution ;
+    dcterms:accessRights this:access-contact-curator ;
+    dcterms:description "How to get it: download https://simpathic.services/data/celllines.ttl (text/turtle). Turtle Distribution of SIMPATHIC Cell Lines" ;
+    dcterms:identifier "https://fair-data-systems.github.io/simpathic-public-metadata/fdp/catalogs/catalog.ttl#distribution-cell-lines",
+        "https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#distribution-cell-lines" ;
+    dcterms:issued "2026-01-08T18:43:47.192162+00:00"^^xsd:dateTime ;
+    dcterms:language <https://id.loc.gov/vocabulary/iso639-2/eng> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-01-09T09:54:50.154335+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Organization ;
+            foaf:name "SIMPATHIC Project" ] ;
+    dcterms:title "Turtle Distribution of SIMPATHIC Cell Lines" ;
+    dcterms:type am:rdf-dump ;
+    dcat:accessURL <https://simpathic.services/data/celllines.ttl> ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://simpathic.eu> ] ;
+    dcat:downloadURL <https://simpathic.services/data/celllines.ttl> ;
+    dcat:keyword "cell lines",
+        "rare diseases" ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dcat:theme <http://purl.obolibrary.org/obo/MONDO_0009723> ;
+    foaf:logo <https://simpathic.eu/wp-content/uploads/2024/09/Logo-SIMPATHIC_final-1024x571.webp> ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:publisher-bank a foaf:Organization ; foaf:name "XXX full name of the germplasm bank"@es ; foaf:homepage <https://example.org/XXX-bank-home-page> .
-this:contact a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> .
-this:access-open a dcterms:RightsStatement ; dcterms:description "This resource has no access restriction"@en .
+this:access-contact-curator a dcterms:RightsStatement ;
+    dcterms:description "Contact the owner/curator of this resource to determine your access rights" .
 
-# Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
-this:catalog dcterms:identifier "https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/catalogs/catalog.ttl#catalog" , "https://fair-data-systems.github.io/simpathic-public-metadata/fdp/catalogs/catalog.ttl#catalog" .
-<https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
