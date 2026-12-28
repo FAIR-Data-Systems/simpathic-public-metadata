@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMPATHIC SKG: licence and attributions</title>
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<style>
+  body { font-family: "Source Sans 3", system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem;
+         line-height: 1.5; color: #1d2433; }
+  h1, h2 { font-family: "Source Serif 4", Georgia, serif; color: #486CA6; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { border: 1px solid #ccd3e0; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; }
+  .hpo { border: 1px solid #ccd3e0; border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .hpo img { float: right; width: 150px; margin-left: 1rem; }
+  small { color: #5b6475; }
+</style>
+</head>
+<body>
+
+<h1>SIMPATHIC Scientific Knowledge Graph: licence and attributions</h1>
+
+<p>This page applies to the <strong>Harmonized and Merged SKG Graph of Inherited Neurometabolic Diseases</strong>
+(the SIMPATHIC SKG), wherever it is published: its records in the
+<a href="https://w3id.org/simpathic/fdp/">SIMPATHIC FAIR Data Point</a>, the 18 SKG query services at
+<code>https://shallot.simpathic.services</code>, and any release of its data files.</p>
+
+<h2>Licence</h2>
+
+<p>The SKG is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0
+International (CC BY 4.0)</a>. Please cite the SIMPATHIC project (<a href="https://simpathic.eu">simpathic.eu</a>)
+when you use it.</p>
+
+<p>The SKG republishes identifiers and labels from the sources below. Each source's own terms still apply to what
+was taken from it, and so do the attributions on this page. In particular, <strong>content from the Human
+Phenotype Ontology stays under the HPO licence</strong>.</p>
+
+<h2>Human Phenotype Ontology (HPO)</h2>
+
+<div class="hpo">
+  <img src="hpo-logo.png" alt="Human Phenotype Ontology logo">
+  <!-- Word for word from HPO's License page (checked by Mark 2026-12-28). Change the version when the
+       SKG's HP labels are brought up to another release. -->
+  <p><strong>This service/product uses the Human Phenotype Ontology (version 2026-12-09). Find out more at
+  <a href="https://hpo.jax.org">https://hpo.jax.org</a>.</strong></p>
+  <p>Phenotype IRIs (<code>http://purl.obolibrary.org/obo/HP_...</code>) and their labels come from HPO, release
+  <a href="https://github.com/obophenotype/human-phenotype-ontology/releases/tag/v2026-12-09">2026-12-09</a>.
+  We have not altered HPO's content or its logical relationships.</p>
+  <p>Please cite: Gargano MA, Matentzoglu N, Coleman B, et al. The Human Phenotype Ontology in 2024: phenotypes
+  around the world. <em>Nucleic Acids Research</em>.
+  <a href="https://doi.org/10.1093/nar/gkad1005">doi:10.1093/nar/gkad1005</a>
+  (<a href="https://pubmed.ncbi.nlm.nih.gov/37953324/">PMID 37953324</a>).</p>
+</div>
+
+<h2>Other sources</h2>
+
+<table>
+  <tr><th>Source</th><th>What the SKG takes from it</th><th>Its terms</th></tr>
+  <tr><td><a href="https://mondo.monarchinitiative.org">Mondo Disease Ontology</a></td>
+      <td>Disease IRIs and labels; the disease hierarchy (release 2025-12-02)</td>
+      <td>CC BY 4.0</td></tr>
+  <tr><td><a href="https://www.uniprot.org">UniProt</a></td>
+      <td>Protein IRIs and recommended names; taxon IRIs</td>
+      <td>CC BY 4.0 (<a href="https://www.uniprot.org/help/license">licence</a>)</td></tr>
+  <tr><td><a href="https://pubchem.ncbi.nlm.nih.gov">PubChem</a> and
+          <a href="https://www.ncbi.nlm.nih.gov/gene">NCBI Gene</a></td>
+      <td>Drug (compound) IRIs and names; gene identifiers</td>
+      <td>NCBI places no restrictions on the use or distribution of these data, but some depositors' data may be
+          subject to third-party rights. See the <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/">NCBI
+          policies and disclaimers</a>.</td></tr>
+  <tr><td><a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a></td>
+      <td>Names of 176 substances that have no PubChem compound</td>
+      <td>CC BY-SA 3.0</td></tr>
+  <tr><td><a href="https://www.orpha.net">Orphanet</a></td>
+      <td>Orphanet identifiers, as partners' source identifiers</td>
+      <td>CC BY 4.0. "Orphanet" is a registered trademark.</td></tr>
+  <tr><td><a href="https://www.ebi.ac.uk/efo/">Experimental Factor Ontology (EFO)</a></td>
+      <td>EFO identifiers, as partners' source identifiers</td>
+      <td>Apache 2.0</td></tr>
+  <tr><td><a href="https://www.nlm.nih.gov/mesh/">MeSH</a> (U.S. National Library of Medicine)</td>
+      <td>MeSH identifiers, as partners' source identifiers</td>
+      <td>Courtesy of the U.S. National Library of Medicine. The MeSH identifiers may not reflect the current
+          MeSH edition. NLM does not endorse this resource.</td></tr>
+  <tr><td><a href="https://www.nlm.nih.gov/research/umls/">UMLS Metathesaurus</a> (U.S. National Library of
+          Medicine)</td>
+      <td>UMLS concept identifiers (CUIs), as partners' source identifiers. No UMLS strings are republished.</td>
+      <td>Courtesy of the U.S. National Library of Medicine, under the UMLS Metathesaurus License Agreement.</td></tr>
+  <tr><td><a href="https://platform.opentargets.org">Open Targets Platform</a></td>
+      <td>Gene-disease and drug relations behind Radboud UMC's graph</td>
+      <td>CC0 1.0 (acknowledged as good practice)</td></tr>
+</table>
+
+<p>The relations and their evidence were contributed by the SIMPATHIC partners Biovista, NCSR Demokritos and
+Radboud UMC, from their own literature mining and curation.</p>
+
+<p><small>Last updated 2026-12-28. Maintained by FAIR Data Systems on behalf of the SIMPATHIC project.
+The SIMPATHIC project has received funding from the European Union's Horizon Europe programme under grant
+agreement No 101080249.</small></p>
+
+</body>
+</html>
