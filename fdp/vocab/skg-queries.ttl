@@ -12,7 +12,7 @@
 skgq:scheme a skos:ConceptScheme ;
     dcterms:title "SIMPATHIC SKG query types"@en ;
     dcterms:description "The questions the SIMPATHIC Scientific Knowledge Graph query services answer: given one gene, protein, disease, phenotype or drug, every entity of another type linked to it, with relation types, sources and evidence."@en ;
-    dcterms:modified "2026-12-28"^^xsd:date ;
+    dcterms:modified "2026-12-29"^^xsd:date ;
     skos:hasTopConcept skgq:diseases_for_drug,
         skgq:diseases_for_gene,
         skgq:diseases_for_phenotype,
