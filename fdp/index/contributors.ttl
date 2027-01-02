@@ -21,9 +21,6 @@
 <https://w3id.org/simpathic/fdp/catalogs/catalog.ttl#catalog>
     dcterms:creator :contributor-markwilkinson .
 
-<https://w3id.org/simpathic/fdp/rights/catalog.ttl#catalog>
-    dcterms:creator :contributor-markwilkinson .
-
 :contributor-markwilkinson
     a foaf:Person, prov:Agent ;
     foaf:name "Mark D. Wilkinson" ;
