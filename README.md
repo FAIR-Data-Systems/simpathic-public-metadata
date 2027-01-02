@@ -14,6 +14,6 @@ Each catalog describes one resource and every way to obtain it: portals, APIs, S
 ## How it works
 
 - **Deploys:** GitHub Pages deploys on every push to `main`. The FAIR assessment runs weekly and after deploys; the results are on the site under *FAIR tests*.
-- **IRIs:** all IRIs start with `https://raw.githubusercontent.com/FAIR-Data-Systems/simpathic-public-metadata/main/fdp/`. For persistent identifiers, register a w3id and run `scripts/set-base.sh https://w3id.org/<your-id>/`.
+- **IRIs:** all IRIs start with `https://w3id.org/simpathic/fdp/`, a persistent w3id that redirects here (rules in [perma-id/w3id.org](https://github.com/perma-id/w3id.org/tree/master/ids/simpathic); the IRIs of the old FDP at fdp.simpathic.services keep resolving).
 - **More ecosystems:** see the others, or start another one, at <https://fdp.semscape.org/ecosystems/>.
 - **Engine:** the engine (scripts, viewer and workflows, listed in [`.fdp-engine`](.fdp-engine)) comes from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template). Get improvements with *Actions → Update engine*, or run `scripts/update-engine.sh`.
